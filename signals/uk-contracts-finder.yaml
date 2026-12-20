@@ -1,0 +1,46 @@
+id: uk-contracts-finder
+catalog_id: uk_contracts_finder
+aliases:
+  - uk_contracts_finder
+  - uk-contracts
+name: UK Contracts Finder public contract awards
+source_url: https://www.contractsfinder.service.gov.uk/Published/Notices/OCDS/Search
+source_page: https://www.contractsfinder.service.gov.uk/
+format: ocds_json
+http_method: GET
+refresh_cadence: continuous
+requires_sec_user_agent: false
+has_website: false
+has_email: false
+play1_target: The UK contract winners (CEO, managing director, head of bids).
+play2_vendor_niches:
+  - Staffing firms
+  - Subcontractors
+  - Equipment suppliers
+  - Software companies
+  - UK public-sector bid consultancies
+filter_rules:
+  stages: award
+  window_days: 30
+  min_amount_gbp: 100000
+  drop_zero_amount: true
+  group_by: supplier
+output_columns:
+  - supplier_name
+  - supplier_id
+  - amount
+  - tender_title
+  - classification
+  - buyer_name
+  - contract_start
+  - company_name_raw
+  - company_name_clean
+  - domain
+  - signal_id
+  - signal_date
+  - signal_deadline
+  - source_url
+  - source_record_id
+notes: >
+  Follow links.next until absent. Buyer contact emails in parties[].contactPoint
+  are public buyer contacts, not supplier contacts. Do not use them as Play 1 emails.

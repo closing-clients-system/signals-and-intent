@@ -1,0 +1,50 @@
+id: tx-new-sales-tax-permit
+catalog_id: tx_new_sales_tax_permit
+aliases:
+  - tx_new_sales_tax_permit
+  - texas
+  - tx-permits
+name: Texas new sales tax permits
+source_url: https://data.texas.gov/resource/jrea-zgmq.csv
+source_page: https://data.texas.gov/resource/jrea-zgmq.csv
+rule_page: https://comptroller.texas.gov/taxes/sales/
+format: socrata_csv
+http_method: GET
+refresh_cadence: regular updates
+requires_sec_user_agent: false
+has_website: false
+has_email: false
+play1_target: Owners of new Texas businesses with sales tax permits.
+play2_vendor_niches:
+  - Bookkeeping firms
+  - Sales tax software
+  - Payroll providers
+  - POS vendors
+  - Business insurance brokers
+filter_rules:
+  window_days: 30
+  group_by: taxpayer_number
+output_columns:
+  - taxpayer_number
+  - taxpayer_name
+  - taxpayer_city
+  - taxpayer_state
+  - outlet_naics_code
+  - outlet_permit_issue_date
+  - outlet_first_sales_date
+  - company_name_raw
+  - company_name_clean
+  - domain
+  - signal_id
+  - signal_date
+  - signal_deadline
+  - source_url
+  - source_record_id
+socrata:
+  select: taxpayer_number,taxpayer_name,taxpayer_city,taxpayer_state,outlet_naics_code,outlet_permit_issue_date,outlet_first_sales_date
+  date_field: outlet_permit_issue_date
+  limit: 50000
+notes: >
+  Every permit holder files a return each period, even with no sales.
+  Monthly filers report by the 20th of the next month. Quarterly filers
+  report October to December sales by January 20. Late reports carry a $50 penalty.

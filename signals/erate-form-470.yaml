@@ -1,0 +1,57 @@
+id: erate-form-470
+catalog_id: erate_form_470
+aliases:
+  - erate_form_470
+  - erate
+  - e-rate
+name: E-Rate school and library bids (FY2027)
+source_url: https://opendata.usac.org/resource/jt8s-3q52.csv?funding_year=2027&$limit=100000
+source_page: https://www.usac.org/e-rate/applicant-process/competitive-bidding/
+format: socrata_csv
+http_method: GET
+refresh_cadence: regular updates
+requires_sec_user_agent: false
+has_website: true
+has_email: true
+play1_target: Schools, libraries, and districts with open bid windows. Respect procurement rules. Many vendors respond through the formal bid.
+play2_vendor_niches:
+  - ISPs and telecom carriers
+  - Wi-Fi and network integrators
+  - Cabling contractors
+  - E-Rate consultants
+  - Managed IT providers serving schools
+filter_rules:
+  funding_year: 2027
+  fcc_form_470_status: Certified
+  allowable_contract_date_today_or_later: true
+  one_row_per: application_number
+output_columns:
+  - application_number
+  - funding_year
+  - fcc_form_470_status
+  - allowable_contract_date
+  - certified_date_time
+  - billed_entity_name
+  - applicant_type
+  - website_url
+  - billed_entity_city
+  - billed_entity_state
+  - contact_name
+  - contact_email
+  - service_category
+  - service_type
+  - function
+  - company_name_raw
+  - company_name_clean
+  - domain
+  - signal_id
+  - signal_date
+  - signal_deadline
+  - source_url
+  - source_record_id
+socrata:
+  limit: 100000
+notes: >
+  After a Form 470 is posted, the applicant must wait at least 28 days before
+  selecting a vendor. allowable_contract_date is the first day the applicant may sign.
+  File includes website_url, billed_entity_email, contact_name, contact_email.

@@ -1,0 +1,49 @@
+id: sba-7a
+catalog_id: sba_7a_loans
+aliases:
+  - sba_7a
+  - sba_7a_loans
+  - sba-7a-loans
+name: SBA 7(a) loans $500K+ to established businesses
+source_url: https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2020_Present_asof_260930.csv
+source_page: https://data.sba.gov/dataset/7a-504-foia
+format: csv
+http_method: GET
+refresh_cadence: quarterly, about one month after quarter end
+requires_sec_user_agent: false
+has_website: false
+has_email: false
+play1_target: Owners and CFOs of funded established businesses.
+play2_vendor_niches:
+  - Commercial insurance brokers
+  - Fractional CFOs
+  - Equipment suppliers and lenders
+  - B2B software vendors
+  - Growth marketing agencies
+  - Commercial real estate brokers
+filter_rules:
+  approval_fy: 2026
+  business_age: Existing or more than 2 years old
+  min_gross_approval: 500000
+output_columns:
+  - BorrName
+  - BorrCity
+  - BorrState
+  - BankName
+  - GrossApproval
+  - ApprovalDate
+  - ApprovalFY
+  - NaicsCode
+  - NaicsDescription
+  - BusinessAge
+  - company_name_raw
+  - company_name_clean
+  - domain
+  - signal_id
+  - signal_date
+  - signal_deadline
+  - source_url
+  - source_record_id
+notes: >
+  Current file is as of 2026-09-30. Quarterly lag: say "this year" rather than
+  naming a month unless ApprovalDate supports it. File is about 188 MB.

@@ -1,0 +1,59 @@
+id: usaspending-awards
+catalog_id: usaspending_awards
+aliases:
+  - usaspending
+  - usaspending_awards
+name: USAspending federal contract awards
+source_url: https://api.usaspending.gov/api/v2/search/spending_by_award/
+source_page: https://www.usaspending.gov/
+format: json_post
+http_method: POST
+refresh_cadence: daily
+requires_sec_user_agent: false
+has_website: false
+has_email: false
+play1_target: The contract winners (CEO, head of contracts, operations).
+play2_vendor_niches:
+  - Staffing firms
+  - Subcontractors
+  - Equipment suppliers
+  - GovCon software and compliance consultants
+  - GovCon accounting firms
+  - Surety and insurance brokers
+filter_rules:
+  award_type_codes: [A, B, C, D]
+  award_amounts_lower_bound: 250000
+  date_type: new_awards_only
+  window_days: 30
+  group_by: Recipient UEI
+output_columns:
+  - Award ID
+  - Recipient Name
+  - Recipient UEI
+  - Award Amount
+  - Awarding Agency
+  - Start Date
+  - NAICS
+  - Place of Performance State Code
+  - company_name_raw
+  - company_name_clean
+  - domain
+  - signal_id
+  - signal_date
+  - signal_deadline
+  - source_url
+  - source_record_id
+request:
+  fields:
+    - Award ID
+    - Recipient Name
+    - Recipient UEI
+    - Award Amount
+    - Awarding Agency
+    - Start Date
+    - NAICS
+    - Place of Performance State Code
+  limit: 100
+notes: >
+  POST only (GET returns 405). Defense awards post with about a 90-day delay.
+  Timing angle: FAR 52.204-10 first-tier subcontract reporting.

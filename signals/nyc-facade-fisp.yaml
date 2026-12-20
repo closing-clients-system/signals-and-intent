@@ -1,0 +1,60 @@
+id: nyc-facade-fisp
+catalog_id: nyc_facade_fisp
+aliases:
+  - nyc_facade_fisp
+  - nyc-facade
+  - fisp
+  - local-law-11
+name: NYC facade inspection filings, FISP Cycle 10 sub-cycle 10A
+source_url: https://data.cityofnewyork.us/resource/xubg-57si.csv
+source_page: https://data.cityofnewyork.us/resource/xubg-57si.csv
+rule_page: https://www.nyc.gov/site/buildings/safety/facade-fees-penalties.page
+format: socrata_csv
+http_method: GET
+refresh_cadence: regular updates
+requires_sec_user_agent: false
+has_website: false
+has_email: false
+play1_target: Building owners and property managers of buildings that have not filed.
+play2_vendor_niches:
+  - Facade engineers and qualified inspectors
+  - Sidewalk shed and scaffolding companies
+  - Masonry and restoration contractors
+  - Property management firms
+  - Expediters
+filter_rules:
+  keep_cycle: 9
+  block_endings: ["4", "5", "6", "9"]
+  drop_bins_with_cycle: 10
+  latest_filing_per_bin: true
+  deadline: "2027-02-21"
+output_columns:
+  - bin
+  - house_no
+  - street_name
+  - borough
+  - block
+  - lot
+  - cycle
+  - filing_date
+  - filing_status
+  - current_status
+  - owner_name
+  - owner_bus_name
+  - owner_city
+  - owner_state
+  - company_name_raw
+  - company_name_clean
+  - domain
+  - signal_id
+  - signal_date
+  - signal_deadline
+  - source_url
+  - source_record_id
+socrata:
+  limit: 50000
+notes: >
+  Model Play 2 deadline campaign. Use the Socrata CSV URL.
+  The older /api/views/xubg-57si/rows.csv download returns 410 Gone.
+  Sub-cycle 10A deadline is February 21, 2027. Late filing $1,000 a month.
+  Failure to file $5,000 a year. This YAML is the NYC facade Play 2 example.

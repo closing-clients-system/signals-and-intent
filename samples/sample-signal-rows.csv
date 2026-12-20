@@ -1,0 +1,4 @@
+company_name_raw,company_name_clean,domain,signal_id,signal_date,signal_deadline,source_url,source_record_id,awarding_agency,award_amount,state,city,county,initial_dos_filing_date,window,count,slice,vendor_niche
+Example Federal Builders LLC,Example Federal Builders,example-federal-builders.example,usaspending-awards,2026-12-01,,https://www.usaspending.gov/,EXAMPLE-AWARD-001,Department of Veterans Affairs,1250000,VA,Richmond,,,the last 30 days,1110,"by agency, state, and industry code",GovCon staffing
+Example Kings LLC,Example Kings,example-kings.example,ny-new-llc,2026-12-03,2027-04-02,https://data.ny.gov/resource/n9v6-gdp6.csv,EXAMPLE-NY-002,,,NY,Brooklyn,Kings,2026-12-03,the last 30 days,13594,by county,legal publishing
+Example Facade Owner LLC,Example Facade Owner,example-facade-owner.example,nyc-facade-fisp,2026-12-20,2027-02-21,https://data.cityofnewyork.us/resource/xubg-57si.csv,EXAMPLE-NYC-003,,,NY,New York,,,,4328,by borough,facade engineering
