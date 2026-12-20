@@ -1,0 +1,47 @@
+id: ny-new-llc
+catalog_id: ny_new_llc
+aliases:
+  - ny_new_llc
+  - ny-llc
+name: New York new LLCs, 120-day publication rule
+source_url: https://data.ny.gov/resource/n9v6-gdp6.csv
+source_page: https://data.ny.gov/resource/n9v6-gdp6.csv
+rule_page: https://dos.ny.gov/certificate-publication-domestic-limited-liability-company-0
+format: socrata_csv
+http_method: GET
+refresh_cadence: regular updates
+requires_sec_user_agent: false
+has_website: false
+has_email: false
+play1_target: Owners of new New York LLCs.
+play2_vendor_niches:
+  - Formation and legal publishing services
+  - Business banking
+  - Bookkeeping software
+  - Accounting firms
+  - Business insurance brokers
+filter_rules:
+  window_days: 30
+  entity_type: DOMESTIC LIMITED LIABILITY COMPANY
+  deadline_days_after_filing: 120
+output_columns:
+  - dos_id
+  - current_entity_name
+  - initial_dos_filing_date
+  - county
+  - entity_type
+  - company_name_raw
+  - company_name_clean
+  - domain
+  - signal_id
+  - signal_date
+  - signal_deadline
+  - source_url
+  - source_record_id
+socrata:
+  select: dos_id,current_entity_name,initial_dos_filing_date,county,entity_type
+  date_field: initial_dos_filing_date
+  limit: 50000
+notes: >
+  Deadline is initial_dos_filing_date plus 120 days. NY LLC Law section 206
+  publication rule. Process address and registered agent are included.

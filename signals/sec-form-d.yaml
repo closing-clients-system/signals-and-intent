@@ -1,0 +1,52 @@
+id: sec-form-d
+catalog_id: sec_form_d
+aliases:
+  - sec_form_d
+  - form-d
+  - form_d
+name: SEC Form D initial filings
+source_url: https://www.sec.gov/files/datastandardsinnovation/data/form-d-data-sets/2026q3_d.zip
+source_page: https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets
+daily_index_url: https://www.sec.gov/Archives/edgar/full-index/2026/QTR4/form.idx
+format: zip_tsv
+http_method: GET
+refresh_cadence: daily index; quarterly data sets
+requires_sec_user_agent: true
+has_website: false
+has_email: false
+play1_target: Founders and CEOs of newly funded operating companies.
+play2_vendor_niches:
+  - Payroll and HR providers
+  - Recruiters
+  - Accounting firms
+  - Fund administrators
+  - Investor-portal and data-room software
+  - Securities counsel
+  - Audit firms
+filter_rules:
+  submission_type: D
+  is_amendment: false
+  min_total_offering_amount: 2000000
+  max_total_offering_amount: 50000000
+  drop_pooled_investment_fund: true
+  join_on: ACCESSIONNUMBER
+output_columns:
+  - ACCESSIONNUMBER
+  - ENTITYNAME
+  - CITY
+  - STATEORCOUNTRY
+  - FILING_DATE
+  - TOTALOFFERINGAMOUNT
+  - INDUSTRYGROUPTYPE
+  - company_name_raw
+  - company_name_clean
+  - domain
+  - signal_id
+  - signal_date
+  - signal_deadline
+  - source_url
+  - source_record_id
+notes: >
+  SEC sites reject requests without a descriptive User-Agent that includes a
+  contact. Set SEC_USER_AGENT in .env to the student's own contact string.
+  Initial filings only. Form D is due no later than 15 calendar days after first sale.

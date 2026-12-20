@@ -1,0 +1,48 @@
+id: sec-iapd-rias
+catalog_id: sec_iapd_rias
+aliases:
+  - sec_iapd_rias
+  - iapd
+  - rias
+name: SEC investment advisers (IAPD), $100M to $1B AUM
+source_url: https://reports.adviserinfo.sec.gov/reports/CompilationReports/IA_FIRM_SEC_Feed_12_19_2026.xml.gz
+source_page: https://adviserinfo.sec.gov/compilation
+format: xml_gz
+http_method: GET
+refresh_cadence: regular dated files
+requires_sec_user_agent: true
+has_website: true
+has_email: false
+play1_target: RIAs managing $100M to $1B (managing partner, COO, chief compliance officer).
+play2_vendor_niches:
+  - WealthTech software
+  - AI meeting notes and advisor tools
+  - Compliance consultants
+  - Managed IT providers
+  - Financial marketing agencies
+  - Custodial and reporting vendors
+filter_rules:
+  min_aum: 100000000
+  max_aum: 1000000000
+  require_webaddr: true
+output_columns:
+  - FirmCrdNb
+  - BusNm
+  - LegalNm
+  - City
+  - State
+  - WebAddr
+  - Q5F2C
+  - FirmType
+  - company_name_raw
+  - company_name_clean
+  - domain
+  - signal_id
+  - signal_date
+  - signal_deadline
+  - source_url
+  - source_record_id
+notes: >
+  Check the compilation page for the newest dated file name (MM_DD_YYYY).
+  Website is in Part1A/Item1/WebAddrs/WebAddr. AUM is Item5F Q5F2C.
+  Registry snapshot, not an event. SEC User-Agent required.

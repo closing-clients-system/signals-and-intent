@@ -1,0 +1,48 @@
+id: fdic-banks
+catalog_id: fdic_banks
+aliases:
+  - fdic_banks
+  - fdic
+name: FDIC insured banks, $100M to $1B assets
+source_url: https://banks.data.fdic.gov/api/institutions?filters=ACTIVE:1&fields=CERT,NAME,CITY,STALP,ASSET,DEP,OFFDOM,WEBADDR,DATEUPDT&limit=10000&format=csv
+source_page: https://banks.data.fdic.gov/docs/
+format: csv
+http_method: GET
+refresh_cadence: quarterly financials
+requires_sec_user_agent: false
+has_website: true
+has_email: false
+play1_target: Community and mid-size banks (COO, chief digital officer, VP lending, CMO).
+play2_vendor_niches:
+  - Fintech and core-adjacent software
+  - AI customer support
+  - Lending automation
+  - Bank marketing agencies
+  - Audit and compliance consultants
+  - Managed IT and cybersecurity providers
+filter_rules:
+  active: 1
+  asset_unit: thousands
+  min_asset_thousands: 100000
+  max_asset_thousands: 1000000
+output_columns:
+  - CERT
+  - NAME
+  - CITY
+  - STALP
+  - ASSET
+  - DEP
+  - OFFDOM
+  - WEBADDR
+  - DATEUPDT
+  - company_name_raw
+  - company_name_clean
+  - domain
+  - signal_id
+  - signal_date
+  - signal_deadline
+  - source_url
+  - source_record_id
+notes: >
+  ASSET is reported in thousands. 100000 to 1000000 means $100M to $1B.
+  Registry snapshot. Website is WEBADDR.

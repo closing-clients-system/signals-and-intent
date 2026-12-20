@@ -1,0 +1,63 @@
+id: nih-sbir-sttr
+catalog_id: nih_sbir_sttr
+aliases:
+  - nih_sbir_sttr
+  - nih
+  - sbir
+name: NIH SBIR/STTR research grants
+source_url: https://api.reporter.nih.gov/v2/projects/search
+source_page: https://api.reporter.nih.gov/
+exporter_page: https://reporter.nih.gov/exporter
+format: json_post
+http_method: POST
+refresh_cadence: as awards are issued; weekly pulls are enough
+requires_sec_user_agent: false
+has_website: false
+has_email: false
+play1_target: CEOs, heads of R&D, and clinical operations leads at funded companies.
+play2_vendor_niches:
+  - Contract research organizations
+  - Lab equipment suppliers
+  - FDA regulatory consultants
+  - Life-sciences staffing
+  - Biotech software
+  - Grant accounting firms
+filter_rules:
+  fiscal_years: [2026, 2027]
+  activity_codes: [R41, R42, R43, R44, SB1, U44]
+  dedupe_by: organization.org_name
+output_columns:
+  - ProjectNum
+  - org_name
+  - org_city
+  - org_state
+  - primary_uei
+  - award_amount
+  - award_notice_date
+  - contact_pi_name
+  - agency_ic_admin
+  - activity_code
+  - project_title
+  - company_name_raw
+  - company_name_clean
+  - domain
+  - signal_id
+  - signal_date
+  - signal_deadline
+  - source_url
+  - source_record_id
+request:
+  include_fields:
+    - ProjectNum
+    - Organization
+    - ContactPiName
+    - AwardAmount
+    - AwardNoticeDate
+    - AgencyIcAdmin
+    - FiscalYear
+    - ActivityCode
+    - ProjectTitle
+  limit: 500
+notes: >
+  R43/R44 = SBIR Phase I/II, R41/R42 = STTR Phase I/II, plus SB1 and U44.
+  Award notice means non-dilutive cash that must be spent on research.

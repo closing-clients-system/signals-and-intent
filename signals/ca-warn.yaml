@@ -1,0 +1,45 @@
+id: ca-warn
+catalog_id: ca_warn
+aliases:
+  - ca_warn
+  - warn
+name: California WARN layoff notices
+source_url: https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn_report1.xlsx
+source_page: https://edd.ca.gov/en/jobs_and_training/layoff_services_warn/
+format: xlsx
+http_method: GET
+refresh_cadence: twice weekly (Tuesday and Thursday)
+requires_sec_user_agent: false
+has_website: false
+has_email: false
+play1_target: HR leaders at employers with upcoming layoffs. Handle with care. Tone must be respectful, never opportunistic.
+play2_vendor_niches:
+  - Outplacement firms
+  - Staffing and recruiting agencies
+  - Benefits administrators
+  - Employment law firms
+  - HR consultants
+filter_rules:
+  effective_date_today_or_later: true
+  sheet_name: "Detailed WARN Report "
+output_columns:
+  - County/Parish
+  - Notice Date
+  - Processed Date
+  - Effective Date
+  - Company
+  - Layoff/Closure
+  - No. Of Employees
+  - Address
+  - Related Industry
+  - company_name_raw
+  - company_name_clean
+  - domain
+  - signal_id
+  - signal_date
+  - signal_deadline
+  - source_url
+  - source_record_id
+notes: >
+  Sheet name has a trailing space. File covers the current fiscal year from July 1.
+  Employers must give 60 days written notice. Keep Effective Date today or later.

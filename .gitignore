@@ -1,0 +1,30 @@
+# Secrets
+.env
+*.env
+!.env.example
+
+# Run outputs
+output/*
+!output/.gitkeep
+
+# Downloaded raw registry files
+*.zip
+*.gz
+*.xlsx
+*.xls
+raw/
+downloads/
+data/raw/
+output/**/*.csv
+output/**/*.json
+output/**/*.xml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS
+.DS_Store

@@ -1,0 +1,51 @@
+id: co-new-business
+catalog_id: co_new_business
+aliases:
+  - co_new_business
+  - colorado
+name: Colorado new business filings
+source_url: https://data.colorado.gov/resource/4ykn-tg5h.csv
+source_page: https://data.colorado.gov/resource/4ykn-tg5h.csv
+format: socrata_csv
+http_method: GET
+refresh_cadence: daily
+requires_sec_user_agent: false
+has_website: false
+has_email: false
+play1_target: Founders and owners of brand-new Colorado businesses.
+play2_vendor_niches:
+  - Bookkeeping and accounting firms
+  - Payroll providers
+  - Business insurance brokers
+  - Banks and business banking
+  - Registered agent services
+  - AI phone receptionist and business software vendors
+filter_rules:
+  window_days: 30
+  entitystatus: Good Standing
+  entitytype:
+    - DLLC
+    - DPC
+output_columns:
+  - entityid
+  - entityname
+  - entitytype
+  - principalcity
+  - principalstate
+  - entityformdate
+  - entitystatus
+  - company_name_raw
+  - company_name_clean
+  - domain
+  - signal_id
+  - signal_date
+  - signal_deadline
+  - source_url
+  - source_record_id
+socrata:
+  select: entityid,entityname,entitytype,principalcity,principalstate,entityformdate,entitystatus
+  date_field: entityformdate
+  limit: 50000
+notes: >
+  Column jurisdictonofformation is spelled that way in the live file.
+  Registered agent name is included. No website or email.
